@@ -1,0 +1,72 @@
+# Robot Task Planning Configuration
+
+# Planning Parameters
+planning:
+  max_iterations: 1000
+  step_size: 1.0
+  goal_tolerance: 0.5
+  rewire_radius: 2.0
+  
+# Safety Limits
+safety:
+  max_velocity: 1.0
+  max_acceleration: 2.0
+  max_jerk: 5.0
+  emergency_stop_distance: 0.5
+  
+# Environment Settings
+environment:
+  width: 20
+  height: 20
+  obstacle_density: 0.1
+  
+# Algorithm Settings
+algorithms:
+  bfs:
+    enabled: true
+    optimal: true
+    
+  astar:
+    enabled: true
+    optimal: true
+    heuristic_weight: 1.0
+    
+  rrt:
+    enabled: true
+    optimal: false
+    max_iterations: 500
+    
+  rrt_star:
+    enabled: true
+    optimal: true
+    max_iterations: 500
+    rewire_radius: 2.0
+    
+# Evaluation Settings
+evaluation:
+  num_trials: 100
+  metrics:
+    - success_rate
+    - planning_time
+    - path_length
+    - cost
+    - nodes_expanded
+    - smoothness
+    
+# ROS 2 Settings
+ros2:
+  node_name: "robot_task_planning_node"
+  namespace: ""
+  qos_profile: "reliable"
+  
+# Logging
+logging:
+  level: "INFO"
+  file: "planning.log"
+  
+# Visualization
+visualization:
+  figsize: [12, 8]
+  style: "seaborn-v0_8"
+  save_plots: true
+  output_dir: "assets/"
